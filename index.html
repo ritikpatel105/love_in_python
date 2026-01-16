@@ -1,0 +1,39 @@
+import turtle
+import math
+
+# Screen setup
+screen = turtle.Screen()
+screen.bgcolor("black")
+
+pen = turtle.Turtle()
+pen.speed(0)
+pen.color("red")
+pen.width(2)
+pen.hideturtle()
+
+# Heart drawing
+for angle in range(0, 360):
+    pen.penup()
+    pen.goto(0, 0)
+    pen.setheading(angle)
+    pen.pendown()
+
+    for t in range(0, 200):
+        x = 16 * math.sin(t/20)**3
+        y = (13 * math.cos(t/20)
+             - 5 * math.cos(2*t/20)
+             - 2 * math.cos(3*t/20)
+             - math.cos(4*t/20))
+        pen.goto(x*10, y*10)
+
+# Write crush name
+pen.penup()
+pen.goto(0, -20)
+pen.color("white")
+pen.write(
+    " rashu ji ❤️",
+    align="center",
+    font=("Arial", 24, "bold")
+)
+
+turtle.done()
